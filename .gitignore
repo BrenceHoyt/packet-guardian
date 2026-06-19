@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# IDE/editor
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Generated data and models
+data/raw/*.csv
+data/processed/*.csv
+models/*.pkl
+
+# Logs and runtime files
+*.log
+
+# Binaries/executables
+*.exe
+
+# Environment variables
+.env

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Panel</title>
+</head>
+<body>
+    <h1>Control Panel</h1>
+    <form action="/start_socket_server" method="post">
+        <button type="submit">Start Socket Server</button>
+    </form>
+    <form action="/stop_socket_server" method="post">
+        <button type="submit">Stop Socket Server</button>
+    </form>
+    <form action="/switch_socket_server_mode" method="post">
+        <label for="mode">Switch Mode:</label>
+        <select name="mode" id="mode">
+            <option value="collection">Collection</option>
+            <option value="realtime">Real-Time</option>
+        </select>
+        <button type="submit">Switch Mode</button>
+    </form>
+    <form action="/start_sniffer" method="post">
+        <button type="submit">Start Sniffer</button>
+    </form>
+    <form action="/stop_sniffer" method="post">
+        <button type="submit">Stop Sniffer</button>
+    </form>
+    <form action="/clear_anomalies" method="post">
+        <button type="submit">Clear Anomalies</button>
+    </form>
+    <form action="/clear_network_traffic" method="post">
+        <button type="submit">Clear Network Traffic</button>
+    </form>
+    <form action="/run_cleaning_script" method="post">
+        <button type="submit">Run Cleaning Script</button>
+    </form>
+</body>
+</html>

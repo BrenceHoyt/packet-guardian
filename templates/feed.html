@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Feed</title>
+    <script>
+        // Function to fetch real-time data from the server
+        function fetchRealTimeFeed() {
+    console.log("Fetching real-time feed..."); // Log fetch attempt
+    fetch('/real_time_feed')
+        .then(response => response.json())
+        .then(data => {
+            console.log("Response received:", data); // Log server response
+            if (data.error) {
+                document.getElementById('feed').innerHTML = `<p>${data.error}</p>`;
+            } else {
+                const feedContainer = document.getElementById('feed');
+                feedContainer.innerHTML = ''; // Clear existing feed
+                data.data.forEach(line => {
+                    const p = document.createElement('p');
+                    p.textContent = line;
+                    feedContainer.appendChild(p);
+                });
+            }
+        })
+        .catch(err => {
+            console.error('Error fetching real-time feed:', err);
+            document.getElementById('feed').innerHTML = `<p>Error loading feed...</p>`;
+        });
+}
+
+// Fetch data every 2 seconds
+setInterval(fetchRealTimeFeed, 2000);
+
+// Initial fetch on page load
+document.addEventListener('DOMContentLoaded', fetchRealTimeFeed);
+    </script>
+</head>
+<body>
+    <h1>Real-Time Feed</h1>
+    <div id="feed">
+        <p>Loading...</p>
+    </div>
+</body>
+</html>
